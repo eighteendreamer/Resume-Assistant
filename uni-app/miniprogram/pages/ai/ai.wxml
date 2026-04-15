@@ -1,0 +1,123 @@
+<!-- 自定义导航栏占位 -->
+<view class="custom-nav-bar" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;">
+  <text class="nav-title">AI 助手</text>
+</view>
+
+<view class="page-container" style="padding-top: {{statusBarHeight + navBarHeight + 10}}px;">
+
+  <!-- Tab 切换栏 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{currentTab === index ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      data-tab="{{index}}"
+      bindtap="switchTab"
+    >
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <!-- ========== Tab 0: 智能问答 ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 0}}">
+    <!-- 聊天消息列表 -->
+    <scroll-view id="chat-scroll" class="chat-messages" scroll-y="{{true}}" scroll-into-view="last-msg">
+      <view class="msg-item msg-user" wx:for="{{messages}}" wx:key="index" wx:if="{{item.role === 'user'}}">
+        <view class="msg-bubble user-bubble">{{item.content}}</view>
+      </view>
+      <view class="msg-item msg-assistant" wx:for="{{messages}}" wx:key="index" wx:if="{{item.role === 'assistant'}}">
+        <view class="msg-bubble assistant-bubble">
+          <rich-text nodes="{{item.content}}"></rich-text>
+        </view>
+      </view>
+      <view class="msg-item msg-assistant" wx:if="{{isLoading}}">
+        <view class="msg-bubble assistant-bubble typing">
+          <text class="dot-animation">AI 正在思考中...</text>
+        </view>
+      </view>
+      <view id="last-msg"></view>
+    </scroll-view>
+
+    <!-- 输入区域 -->
+    <view class="input-area">
+      <input
+        class="chat-input"
+        type="text"
+        placeholder="输入你的问题..."
+        value="{{inputText}}"
+        bindinput="onInputChange"
+        confirm-type="send"
+        bindsend="sendMessage"
+        disabled="{{isLoading}}"
+      />
+      <button class="send-btn" size="mini" bindtap="sendMessage" disabled="{{isLoading || !inputText}}">
+        发送
+      </button>
+    </view>
+  </view>
+
+  <!-- ========== Tab 1: 论文评估 ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 1}}">
+    <!-- 上传区域 -->
+    <view class="upload-card">
+      <view class="upload-area" bindtap="chooseFileForEvaluation">
+        <text class="upload-icon">📄</text>
+        <text class="upload-title">选择论文文件</text>
+        <text class="upload-hint">支持 .doc / .docx / .pdf 格式</text>
+      </view>
+      <view class="selected-file" wx:if="{{selectedFileName}}">
+        <text>已选: {{selectedFileName}}</text>
+      </view>
+      <button
+        class="eval-btn {{evaluating ? 'disabled' : ''}}"
+        size="default"
+        bindtap="chooseFileForEvaluation"
+        disabled="{{evaluating}}"
+      >
+        {{evaluating ? '正在评估中...' : '选择文件进行评估'}}
+      </button>
+    </view>
+
+    <!-- 评估结果 -->
+    <view class="result-card" wx:if="{{evaluationResult}}">
+      <view class="result-header">
+        <text class="result-title">评估结果</text>
+        <text class="result-clear" bindtap="clearEvaluation">清除</text>
+      </view>
+      <view class="result-body">
+        <text class="result-text">{{evaluationResult}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== Tab 2: 文档管理 ========== -->
+  <view class="tab-content" wx:if="{{currentTab === 2}}">
+    <view class="doc-list" wx:if="{{documents.length > 0}}">
+      <view class="doc-card" wx:for="{{documents}}" wx:key="filename">
+        <view class="doc-info">
+          <text class="doc-name">{{item.original_filename}}</text>
+          <text class="doc-meta">{{item.extensionUpper}} · {{item.sizeFormatted}}</text>
+        </view>
+        <view
+          class="doc-delete"
+          data-filename="{{item.filename}}"
+          data-original="{{item.original_filename}}"
+          bindtap="deleteDocument"
+        >
+          删除
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loadingDocs && documents.length === 0}}">
+      <text class="empty-icon">📂</text>
+      <text class="empty-text">暂无已上传的文档</text>
+      <text class="empty-hint">请在「论文评估」页面上传文档</text>
+    </view>
+
+    <view class="loading-state" wx:if="{{loadingDocs}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+</view>

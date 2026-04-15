@@ -1,0 +1,103 @@
+<!-- 顶部导航栏 -->
+<view class="nav-bar">
+  <text class="nav-title">毕设进度</text>
+</view>
+
+<view class="stage-page">
+  <!-- 总体进度卡片 -->
+  <view class="progress-overview">
+    <view class="progress-header">
+      <text class="progress-title">总体进度</text>
+      <text class="progress-percent">{{progressPercent}}%</text>
+    </view>
+    <view class="progress-bar-wrap">
+      <view class="progress-bar" style="width: {{progressPercent}}%"></view>
+    </view>
+    <view class="progress-info">
+      <text class="info-item">
+        <text class="info-label">已完成</text>
+        <text class="info-value completed">{{completedStages}}</text>
+      </text>
+      <text class="info-item">
+        <text class="info-label">进行中</text>
+        <text class="info-value active">{{activeStages}}</text>
+      </text>
+      <text class="info-item">
+        <text class="info-label">未开始</text>
+        <text class="info-value locked">{{lockedStages}}</text>
+      </text>
+    </view>
+  </view>
+
+  <!-- 时间线 + 阶段列表 -->
+  <view class="timeline-container">
+    <!-- 时间线主线 -->
+    <view class="timeline-line"></view>
+    
+    <!-- 阶段列表 -->
+    <view class="stage-item" wx:for="{{stageList}}" wx:key="stageId">
+      <!-- 时间线节点 -->
+      <view class="timeline-node {{item.status}}">
+        <view class="node-inner" wx:if="{{item.status === 'completed'}}"></view>
+      </view>
+      
+      <!-- 阶段卡片 -->
+      <view class="stage-card {{item.status}} {{expandedStageId === item.stageId ? 'expanded' : ''}}" 
+            bindtap="toggleExpand" 
+            data-id="{{item.stageId}}">
+        <view class="stage-header">
+          <view class="stage-title-row">
+            <text class="stage-name">{{item.stageName}}</text>
+            <view class="stage-badge {{item.status}}">
+              <text wx:if="{{item.status === 'completed'}}">已完成</text>
+              <text wx:elif="{{item.status === 'active'}}">进行中</text>
+              <text wx:else>未开始</text>
+            </view>
+          </view>
+          <view class="stage-meta">
+            <text class="stage-time">{{item.stageStarttime}} ~ {{item.stageEndtime}}</text>
+          </view>
+        </view>
+        
+        <!-- 快速信息 -->
+        <view class="stage-quick-info">
+          <view class="quick-info-item" wx:if="{{item.score > 0}}">
+            <view class="info-icon icon-score"></view>
+            <text class="info-text">得分: {{item.score}}分</text>
+          </view>
+          <view class="quick-info-item" wx:if="{{item.totalTasks > 0}}">
+            <view class="info-icon icon-task"></view>
+            <text class="info-text">任务: {{item.completedTasks}}/{{item.totalTasks}}</text>
+          </view>
+        </view>
+        
+        <!-- 展开内容 -->
+        <view class="stage-detail" wx:if="{{expandedStageId === item.stageId}}">
+          <view class="detail-divider"></view>
+          
+          <view class="detail-section" wx:if="{{item.totalTasks > 0}}">
+            <text class="detail-label">任务完成情况</text>
+            <view class="task-progress">
+              <view class="task-progress-bar">
+                <view class="task-progress-fill" style="width: {{item.taskProgress}}%"></view>
+              </view>
+              <text class="task-progress-text">{{item.completedTasks}}/{{item.totalTasks}}</text>
+            </view>
+          </view>
+          
+          <view class="detail-section" wx:if="{{item.haveFile}}">
+            <text class="detail-label">成果提交</text>
+            <text class="detail-value">{{item.score > 0 ? '已提交并评分' : '待提交'}}</text>
+          </view>
+          
+          <button class="detail-btn" catchtap="goToStage" data-id="{{item.stageId}}">
+            查看详情
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+</view>

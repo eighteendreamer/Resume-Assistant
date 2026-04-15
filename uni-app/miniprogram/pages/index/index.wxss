@@ -1,0 +1,1608 @@
+/* 图标样式定义 - 使用CSS实现 */
+.iconfont {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 通用图标样式 */
+.title-icon,
+.btn-icon {
+  width: 32rpx;
+  height: 32rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 编辑图标 */
+.icon-edit::before {
+  content: '';
+  width: 24rpx;
+  height: 24rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.icon-edit::after {
+  content: '';
+  width: 12rpx;
+  height: 3rpx;
+  background: currentColor;
+  position: absolute;
+  bottom: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 对勾图标 */
+.icon-check::before,
+.icon-success-large::before {
+  content: '';
+  width: 12rpx;
+  height: 20rpx;
+  border-right: 4rpx solid currentColor;
+  border-bottom: 4rpx solid currentColor;
+  transform: rotate(45deg);
+  margin-bottom: 4rpx;
+}
+
+/* 时钟图标 */
+.icon-clock {
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  position: relative;
+}
+
+.icon-clock::before {
+  content: '';
+  width: 2rpx;
+  height: 10rpx;
+  background: currentColor;
+  position: absolute;
+  top: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.icon-clock::after {
+  content: '';
+  width: 8rpx;
+  height: 2rpx;
+  background: currentColor;
+  position: absolute;
+  top: 15rpx;
+  left: 15rpx;
+}
+
+/* 书本图标 */
+.icon-book {
+  width: 28rpx;
+  height: 32rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 2rpx;
+  position: relative;
+}
+
+.icon-book::before {
+  content: '';
+  width: 100%;
+  height: 3rpx;
+  background: currentColor;
+  position: absolute;
+  top: 8rpx;
+  left: 0;
+}
+
+/* 文档图标 */
+.icon-doc,
+.icon-document {
+  width: 24rpx;
+  height: 30rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 2rpx;
+  position: relative;
+}
+
+.icon-doc::before,
+.icon-document::before {
+  content: '';
+  width: 12rpx;
+  height: 2rpx;
+  background: currentColor;
+  position: absolute;
+  top: 8rpx;
+  left: 4rpx;
+}
+
+.icon-doc::after,
+.icon-document::after {
+  content: '';
+  width: 12rpx;
+  height: 2rpx;
+  background: currentColor;
+  position: absolute;
+  top: 14rpx;
+  left: 4rpx;
+}
+
+/* 上传图标 */
+.icon-upload {
+  width: 28rpx;
+  height: 28rpx;
+  position: relative;
+}
+
+.icon-upload::before {
+  content: '';
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 4rpx solid currentColor;
+  border-right: 4rpx solid currentColor;
+  transform: rotate(-45deg);
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+}
+
+.icon-upload::after {
+  content: '';
+  width: 4rpx;
+  height: 20rpx;
+  background: currentColor;
+  position: absolute;
+  top: 4rpx;
+  left: 12rpx;
+}
+
+/* 刷新图标 */
+.icon-refresh {
+  width: 28rpx;
+  height: 28rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 50%;
+  border-top-color: transparent;
+  position: relative;
+}
+
+.icon-refresh::before {
+  content: '';
+  width: 8rpx;
+  height: 8rpx;
+  border-top: 3rpx solid currentColor;
+  border-right: 3rpx solid currentColor;
+  transform: rotate(45deg);
+  position: absolute;
+  top: -6rpx;
+  right: 2rpx;
+}
+
+/* 图表图标 */
+.icon-chart {
+  width: 28rpx;
+  height: 28rpx;
+  position: relative;
+}
+
+.icon-chart::before {
+  content: '';
+  width: 6rpx;
+  height: 20rpx;
+  background: currentColor;
+  position: absolute;
+  bottom: 0;
+  left: 2rpx;
+}
+
+.icon-chart::after {
+  content: '';
+  width: 6rpx;
+  height: 14rpx;
+  background: currentColor;
+  position: absolute;
+  bottom: 0;
+  right: 2rpx;
+}
+
+/* 清单图标 */
+.icon-checklist {
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.icon-checklist::before {
+  content: '';
+  width: 6rpx;
+  height: 10rpx;
+  border-right: 3rpx solid currentColor;
+  border-bottom: 3rpx solid currentColor;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 6rpx;
+  left: 8rpx;
+}
+
+/* 完成/待办图标 */
+.req-icon {
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid #ccc;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.req-icon.completed {
+  border-color: #07c160;
+  background: #07c160;
+}
+
+.req-icon.completed::before {
+  content: '';
+  width: 8rpx;
+  height: 14rpx;
+  border-right: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 6rpx;
+  left: 10rpx;
+}
+
+.req-icon.pending {
+  border-color: #ff976a;
+}
+
+/* 大号成功图标 */
+.icon-success-large {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.3);
+  animation: successPop 0.5s ease-out;
+  position: relative;
+}
+
+.icon-success-large::before {
+  width: 24rpx;
+  height: 48rpx;
+  border-right: 8rpx solid #fff;
+  border-bottom: 8rpx solid #fff;
+  border-color: #fff;
+}
+
+/* 全局样式重置：小程序不支持 * 通配符，改用 page 和常用标签 */
+page {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  max-width: 750rpx;
+  margin: 0 auto;
+  background: #f5f5f5;
+  min-height: 100vh;
+  height: 100%;
+  overflow-y: scroll;  /* 允许整个页面滚动 */
+  -webkit-overflow-scrolling: touch;  /* iOS平滑滚动 */
+}
+
+/* 常用标签样式重置，保证布局一致性 */
+view, text, button, h2, p, view, div {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+/* 顶部欢迎栏 */
+.welcome-bar {
+  background: #4a6cf7;
+  color: #fff;
+  padding-top: 160rpx;  /* 状态栏高度(约44px=88rpx) + 额外间距 */
+  padding-bottom: 40rpx;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.welcome-text h2 {
+  font-size: 60rpx;  /* 增大字体 40rpx → 48rpx */
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.welcome-text p {
+  font-size: 21rpx;  /* 同时增大副标题 26rpx → 28rpx */
+  margin-top: 12rpx;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.enter-btn {
+  background: #fff;
+  color: #4a6cf7;
+  border: none;
+  padding: 18rpx 28rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+/* 总体进度 */
+.progress-container {
+  background: #fff;
+  padding: 36rpx 32rpx;  /* 增加padding */
+  margin: 24rpx 24rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+}
+
+.progress-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 20rpx;  /* 增加间距 */
+}
+
+.progress-bar-wrap {
+  height: 20rpx;  /* 增加进度条高度 */
+  background: #eee;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #4a6cf7;
+  border-radius: 10rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;  /* 增大字体 */
+  color: #666;
+  margin-top: 16rpx;  /* 增加间距 */
+}
+
+/* 阶段导航 */
+.stage-nav {
+  background: #fff;
+  margin: 0 24rpx 24rpx;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;  /* 增加padding */
+  overflow-x: scroll;  /* 改为scroll确保可滚动 */
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;  /* iOS平滑滚动 */
+}
+
+.stage-list {
+  display: flex;
+  gap: 20rpx;  /* 增加间距 */
+  white-space: nowrap;
+  padding-bottom: 16rpx;
+  min-width: max-content;  /* 确保内容不会被压缩 */
+}
+
+.stage-item {
+  padding: 20rpx 32rpx;  /* 增加padding */
+  border-radius: 12rpx;  /* 增大圆角 */
+  font-size: 28rpx;
+  border: 2rpx solid #eee;
+  transition: all 0.2s ease;
+  flex-shrink: 0;  /* 防止被压缩 */
+  display: inline-block;  /* 确保横向排列 */
+  position: relative;
+}
+
+/* 锁定状态 - 灰色不可点击 */
+.stage-item.locked {
+  color: #ccc;
+  border-color: #f0f0f0;
+  background: #fafafa;
+  cursor: not-allowed;
+}
+
+.stage-item.locked::before {
+  content: '🔒';
+  margin-right: 8rpx;
+  font-size: 24rpx;
+}
+
+/* 激活状态 - 蓝色可点击 */
+.stage-item.active {
+  border-color: #4a6cf7;
+  background: rgba(74, 108, 247, 0.1);
+  color: #4a6cf7;
+  font-weight: 500;  /* 增加字重 */
+}
+
+/* 已完成状态 - 绿色带勾 */
+.stage-item.completed {
+  border-color: #07c160;
+  background: rgba(7, 193, 96, 0.1);
+  color: #07c160;
+  font-weight: 500;
+}
+
+.stage-item.completed::before {
+  content: '✓';
+  margin-right: 8rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+/* 保持向后兼容 */
+.stage-item.disabled {
+  color: #ccc;
+  border-color: #f0f0f0;
+  background: #fafafa;
+}
+
+/* 当前阶段详情 */
+.stage-detail {
+  background: #fff;
+  margin: 0 24rpx 24rpx;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+  padding-bottom: 120rpx;  /* 为底部TabBar留出空间 */
+}
+
+.stage-detail-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stage-detail-actions{
+  display: flex;
+  align-items: center;
+}
+
+.stage-status {
+  color: #07c160;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+}
+
+/* 阶段评分按钮 */
+.stage-score-btn {
+  background: #4a6cf7;
+  color: #fff;
+  border: none;
+  padding: 12rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  transition: background 0.2s ease;
+}
+
+.stage-score-btn.disabled {
+  background: #ccc;
+  color: #999;
+}
+
+.stage-time {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 32rpx;
+  display: flex;
+  gap: 32rpx;
+}
+
+/* 附件模块样式 */
+.stage-attachments {
+  margin: 32rpx 0;
+  padding-top: 32rpx;
+  border-top: 2rpx solid #f5f5f5;
+}
+
+.attachment-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+  color: #333;
+}
+
+.attachment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  max-height: 600rpx;  /* 限制最大高度 */
+  overflow-y: auto;     /* 允许垂直滚动 */
+  padding-right: 8rpx;  /* 给滚动条留空间 */
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx 24rpx;
+  background: #fafafa;
+  border-radius: 12rpx;
+  border: 2rpx solid #f0f0f0;
+}
+
+.attachment-icon,
+.icon-doc {
+  width: 48rpx;
+  height: 48rpx;
+  background: #4a6cf7;
+  color: #fff;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.attachment-content {
+  flex: 1;
+  min-width: 0;  /* 允许内容收缩 */
+  overflow: hidden;  /* 隐藏溢出 */
+}
+
+.attachment-name {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+  word-break: break-all;  /* 允许在任意字符处换行 */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;  /* 最多显示2行 */
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
+}
+
+.attachment-desc {
+  font-size: 22rpx;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment-download {
+  color: #4a6cf7;
+  font-size: 26rpx;
+  flex-shrink: 0;  /* 防止按钮被压缩 */
+  padding-left: 16rpx;
+}
+
+/* 进度提示组件 */
+.progress-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  border-radius: 16rpx;
+  margin: 32rpx 0;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.3);
+}
+
+.tip-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.tip-content {
+  flex: 1;
+  color: #fff;
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+  color: #fff;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  line-height: 1.5;
+  opacity: 0.95;
+  color: #fff;
+}
+
+/* 任务模块样式 */
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.task-checkbox {
+  width: 32rpx;
+  height: 32rpx;
+  margin-top: 4rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.task-checkbox.checked {
+  background: #07c160;
+  border-color: #07c160;
+  color: #fff;
+}
+
+.task-checkbox.checked::before {
+  content: '';
+  width: 8rpx;
+  height: 14rpx;
+  border-right: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 6rpx;
+  left: 10rpx;
+}
+
+.task-content {
+  flex: 1;
+}
+
+.task-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.task-desc {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.task-status {
+  color: #07c160;
+  font-size: 24rpx;
+}
+
+.task-status.pending {
+  color: #ff976a;
+}
+
+/* AI评分对话框遮罩 */
+.ai-dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 0 24rpx;
+}
+
+/* AI评分对话框主体 */
+.ai-dialog {
+  width: 100%;
+  max-width: 1200rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-dialog-header {
+  padding: 32rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-dialog-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.ai-dialog-close {
+  font-size: 40rpx;
+  color: #999;
+  line-height: 1;
+}
+
+.ai-dialog-body {
+  padding: 32rpx;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.ai-prompt {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 32rpx;
+  line-height: 1.5;
+}
+
+.ai-prompt span {
+  color: #4a6cf7;
+  font-weight: 500;
+}
+
+/* 文件上传区域 */
+.file-upload-area {
+  border: 4rpx dashed #eee;
+  border-radius: 16rpx;
+  padding: 48rpx 24rpx;
+  text-align: center;
+  margin-bottom: 32rpx;
+  transition: border-color 0.2s ease;
+}
+
+.upload-icon {
+  font-size: 64rpx;
+  color: #4a6cf7;
+  margin-bottom: 16rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.upload-tip {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.4;
+}
+
+/* 已上传文件列表 */
+.uploaded-file-list {
+  margin-bottom: 32rpx;
+}
+
+.uploaded-file-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.uploaded-file-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx 24rpx;
+  background: #fafafa;
+  border-radius: 12rpx;
+  border: 2rpx solid #f0f0f0;
+  margin-bottom: 16rpx;
+}
+
+.file-icon {
+  width: 48rpx;
+  height: 48rpx;
+  background: #4a6cf7;
+  color: #fff;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  flex-shrink: 0;  /* 防止图标被压缩 */
+}
+
+.file-content {
+  flex: 1;
+  min-width: 0;  /* 允许内容收缩 */
+  overflow: hidden;  /* 隐藏溢出 */
+}
+
+.file-name {
+  font-size: 26rpx;
+  color: #333;
+  word-break: break-all;  /* 允许在任意字符处换行 */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;  /* 最多显示2行 */
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
+  margin-bottom: 4rpx;
+}
+
+.file-size {
+  font-size: 22rpx;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-remove {
+  color: #ff4d4f;
+  font-size: 28rpx;
+  flex-shrink: 0;  /* 防止按钮被压缩 */
+  padding: 8rpx;
+}
+
+/* 提交评分按钮 */
+.ai-submit-btn {
+  width: 100%;
+  background: #4a6cf7;
+  color: #fff;
+  border: none;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.ai-submit-btn:disabled {
+  background: #ccc;
+  color: #999;
+}
+
+/* Agent上传对话框遮罩 */
+.agent-dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Agent上传对话框主体 */
+.agent-dialog {
+  width: 90%;
+  height: 80%;
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.agent-dialog-header {
+  padding: 32rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.agent-dialog-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.agent-dialog-close {
+  font-size: 48rpx;
+  color: #999;
+  line-height: 1;
+  padding: 0 8rpx;
+}
+
+.agent-dialog-body {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.agent-dialog-body web-view {
+  width: 100%;
+  height: 100%;
+}
+
+/* ========== 重构后的新增样式 ========== */
+
+/* 阶段头部样式 */
+.stage-header {
+  margin-bottom: 24rpx;
+}
+
+.stage-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.stage-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.stage-type-badge {
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.stage-type-badge.task-type {
+  background: rgba(74, 108, 247, 0.1);
+  color: #4a6cf7;
+}
+
+.stage-type-badge.submission-type {
+  background: rgba(255, 151, 106, 0.1);
+  color: #ff976a;
+}
+
+.stage-score-display {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.score-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #07c160;
+}
+
+/* 完成条件样式 */
+.completion-requirements {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 24rpx 0;
+}
+
+.req-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.req-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.req-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.req-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.req-text {
+  font-size: 26rpx;
+  color: #666;
+  flex: 1;
+}
+
+.req-summary {
+  padding-top: 16rpx;
+  border-top: 2rpx solid rgba(0, 0, 0, 0.05);
+}
+
+.summary-pending {
+  font-size: 24rpx;
+  color: #ff976a;
+  font-weight: 500;
+}
+
+.summary-completed {
+  font-size: 24rpx;
+  color: #07c160;
+  font-weight: 600;
+}
+
+/* 区域标题样式 */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.title-icon {
+  font-size: 32rpx;
+  color: #4a6cf7;
+}
+
+.title-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+/* 参考资料区域 */
+.reference-section {
+  margin: 32rpx 0;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 2rpx solid #f0f0f0;
+}
+
+.attachment-download-btn {
+  background: #4a6cf7;
+  color: #fff;
+  border: none;
+  padding: 12rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+/* 成果提交区域 */
+.submission-section {
+  margin: 32rpx 0;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 2rpx solid #f0f0f0;
+}
+
+.submission-status-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.submission-status-card.pending {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border: 2rpx solid #fed7aa;
+}
+
+.submission-status-card.submitted {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 2rpx solid #bbf7d0;
+}
+
+.status-icon-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-icon {
+  font-size: 48rpx;
+}
+
+.status-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.status-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.status-desc {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 提交说明 */
+.submission-guide {
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.guide-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.guide-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 提交操作按钮 */
+.submission-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.submit-btn, .view-report-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.submit-btn.primary {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  color: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.3);
+}
+
+.submit-btn.disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+}
+
+.view-report-btn {
+  background: #fff;
+  color: #4a6cf7;
+  border: 2rpx solid #4a6cf7;
+}
+
+.btn-icon {
+  font-size: 32rpx;
+}
+
+.btn-text {
+  font-size: 28rpx;
+}
+
+/* 任务区域 */
+.tasks-section {
+  margin: 32rpx 0;
+}
+
+
+/* ==================== 原生上传弹窗样式 ==================== */
+.upload-dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.upload-dialog {
+  width: 90%;
+  max-width: 600rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.2);
+}
+
+.upload-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  background-color: #1890ff;
+  color: #fff;
+}
+
+.upload-dialog-title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.upload-dialog-close {
+  font-size: 48rpx;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 16rpx;
+}
+
+.upload-dialog-body {
+  padding: 32rpx;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* 提交要求说明 */
+.upload-guide {
+  background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+  border-left: 6rpx solid #1890ff;
+  box-shadow: 0 2rpx 8rpx rgba(24, 144, 255, 0.1);
+}
+
+.upload-guide .guide-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+  color: #1890ff;
+}
+
+.upload-guide .guide-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.upload-guide .guide-content {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+  display: block;
+}
+
+/* 文件选择区域 */
+.file-select-area {
+  text-align: center;
+  padding: 80rpx 32rpx;
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  border-radius: 12rpx;
+  border: 2rpx dashed #d9d9d9;
+  transition: all 0.3s ease;
+}
+
+.file-select-area:active {
+  border-color: #1890ff;
+  background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
+}
+
+.file-select-area .file-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+  color: #1890ff;
+}
+
+.file-select-area .file-hint {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 32rpx;
+}
+
+.select-file-btn {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  padding: 28rpx 56rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(24, 144, 255, 0.3);
+}
+
+.select-file-btn::after {
+  border: none;
+}
+
+.select-file-btn .btn-icon {
+  font-size: 32rpx;
+}
+
+/* 已选择文件信息 */
+.selected-file-info {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.file-info-row {
+  display: flex;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+  align-items: flex-start;
+}
+
+.file-info-row:last-of-type {
+  margin-bottom: 0;
+}
+
+.file-info-label {
+  color: #999;
+  min-width: 100rpx;
+  font-weight: 500;
+}
+
+.file-info-value {
+  color: #333;
+  font-weight: 500;
+  flex: 1;
+  word-break: break-all;
+}
+
+.upload-file-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  padding: 28rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-top: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(82, 196, 26, 0.3);
+}
+
+.upload-file-btn::after {
+  border: none;
+}
+
+.reselect-file-btn {
+  width: 100%;
+  background-color: #f5f5f5;
+  color: #666;
+  border: none;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  margin-top: 16rpx;
+}
+
+.reselect-file-btn::after {
+  border: none;
+}
+
+/* 上传中状态 */
+.uploading-status {
+  text-align: center;
+  padding: 80rpx 32rpx;
+}
+
+.loading-spinner {
+  width: 100rpx;
+  height: 100rpx;
+  border: 8rpx solid #f0f0f0;
+  border-top: 8rpx solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.2);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.uploading-text {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.uploading-hint {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  line-height: 1.6;
+}
+
+/* 上传成功 */
+.upload-success {
+  text-align: center;
+  padding: 48rpx 32rpx 32rpx;
+}
+
+/* 成功图标 */
+.success-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+@keyframes successPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 32rpx;
+}
+
+/* 分数卡片 */
+.score-card {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(24, 144, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.score-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-30%, -30%);
+  }
+}
+
+.score-card-header {
+  margin-bottom: 16rpx;
+}
+
+.score-card-title {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 1rpx;
+}
+
+.score-card-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.score-number {
+  font-size: 96rpx;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+}
+
+.score-unit {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-left: 8rpx;
+}
+
+.score-card-footer {
+  opacity: 0.8;
+}
+
+.score-hint {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.view-detail-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  padding: 28rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(24, 144, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.view-detail-btn::after {
+  border: none;
+}
+
+.view-detail-btn .btn-text {
+  font-size: 28rpx;
+}
+
+.close-dialog-btn {
+  width: 100%;
+  background-color: #f5f5f5;
+  color: #666;
+  border: none;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.close-dialog-btn::after {
+  border: none;
+}
+
+.close-dialog-btn:active {
+  background-color: #e8e8e8;
+}
+

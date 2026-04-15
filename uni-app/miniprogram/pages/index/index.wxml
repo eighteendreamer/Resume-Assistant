@@ -1,0 +1,293 @@
+<!-- 顶部欢迎栏 -->
+<view class="welcome-bar">
+  <view class="welcome-text">
+    <h1 bind:tap="bindTest" data-name="wjh">欢迎回来，{{userName}}！</h1>
+    <view />
+    <text>让我们一起规划和完成您的毕业设计之旅</text>
+  </view>
+</view>
+
+<!-- 总体进度 -->
+<view class="progress-container">
+  <view class="progress-title">总体进度</view>
+  <view class="progress-bar-wrap">
+    <view class="progress-bar" style="width: {{progressPercent + '%'}}"></view>
+  </view>
+  <view class="progress-info">
+    <text>已完成 {{completedStages}}/{{totalStages}} 个阶段</text>
+  </view>  
+</view>
+
+<!-- 阶段导航 -->
+<view class="stage-nav">
+  <view class="stage-list">
+    <view 
+      class="stage-item {{activeStage === stage.key ? 'active' : ''}} {{stage.status === 'locked' ? 'locked' : ''}} {{stage.status === 'completed' ? 'completed' : ''}}"
+      wx:for="{{stageList}}" 
+      wx:for-item="stage"
+      wx:key="key"
+      bindtap="switchStage"
+      data-stage="{{stage}}"
+    >
+      {{stage.name}}
+    </view>
+  </view>
+</view>
+
+<!-- 当前阶段详情 -->
+<view class="stage-detail" wx:if="{{currentStageDetail}}">
+  <!-- 阶段标题和类型标识 -->
+  <view class="stage-header">
+    <view class="stage-title-row">
+      <text class="stage-title">{{currentStageDetail.stageName}}</text>
+      <view class="stage-type-badge {{currentStageDetail.haveFile ? 'submission-type' : 'task-type'}}">
+        <text wx:if="{{!currentStageDetail.haveFile}}">任务型</text>
+        <text wx:else>成果提交型</text>
+      </view>
+    </view>
+    <view class="stage-score-display">
+      <text class="score-label">阶段得分：</text>
+      <text class="score-value">{{currentStageDetail.score || 0}}分</text>
+    </view>
+  </view>
+
+  <!-- 时间信息 -->
+  <view class="stage-time">
+    <text>开始时间: {{currentStageDetail.stageStarttime}}</text>
+    <text>结束时间: {{currentStageDetail.stageEndtime}}</text>
+  </view>
+
+  <!-- 完成条件说明 -->
+  <view class="completion-requirements">
+    <view class="req-title">完成条件</view>
+    <view class="req-list">
+      <view class="req-item">
+        <view class="req-icon {{allTasksCompleted ? 'completed' : 'pending'}}"></view>
+        <text class="req-text">完成所有任务（{{completedTaskCount}}/{{totalTaskCount}}）</text>
+      </view>
+      <view class="req-item" wx:if="{{currentStageDetail.haveFile}}">
+        <view class="req-icon {{currentStageDetail.score > 0 ? 'completed' : 'pending'}}"></view>
+        <text class="req-text">提交成果文档并通过AI评分</text>
+      </view>
+    </view>
+    <view class="req-summary">
+      <text wx:if="{{!isStageCompleted}}" class="summary-pending">
+        {{completionTip}}
+      </text>
+      <text wx:else class="summary-completed">
+        已完成本阶段所有要求
+      </text>
+    </view>
+  </view>
+
+  <!-- 参考资料区域（学院提供） -->
+  <view class="reference-section" wx:if="{{currentStageDetail.attachments && currentStageDetail.attachments.length > 0}}">
+    <view class="section-title">
+      <view class="title-icon icon-book"></view>
+      <text class="title-text">参考资料（学院提供）</text>
+    </view>
+    <view class="section-desc">以下是学院提供的参考资料和模板，请下载查看</view>
+    <view class="attachment-list">
+      <view class="attachment-item" wx:for="{{currentStageDetail.attachments}}" wx:key="id">
+        <view class="attachment-icon icon-doc"></view>
+        <view class="attachment-content">
+          <view class="attachment-name">{{item.attachmentName}}</view>
+          <view class="attachment-desc">{{item.attachmentSize}} | {{item.attachmentType}}</view>
+        </view>
+        <button class="attachment-download-btn" bindtap="downloadAttachment" data-attachment="{{item}}">
+          下载
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成果提交区域（仅成果提交型阶段显示） -->
+  <view class="submission-section" wx:if="{{currentStageDetail.haveFile}}">
+    <view class="section-title">
+      <view class="title-icon icon-edit"></view>
+      <text class="title-text">成果提交</text>
+    </view>
+    
+    <!-- 提交状态卡片 -->
+    <view class="submission-status-card {{currentStageDetail.score > 0 ? 'submitted' : 'pending'}}">
+      <view class="status-icon-wrapper">
+        <view class="status-icon {{currentStageDetail.score > 0 ? 'icon-check' : 'icon-clock'}}"></view>
+      </view>
+      <view class="status-content">
+        <text class="status-title">
+          {{currentStageDetail.score > 0 ? '已评分' : '待提交'}}
+        </text>
+        <text class="status-desc">
+          {{currentStageDetail.score > 0 ? 'AI评分：' + currentStageDetail.score + '分' : '完成所有任务后，请上传成果文档进行AI评分'}}
+        </text>
+      </view>
+    </view>
+    
+    <!-- 提交说明 -->
+    <view class="submission-guide">
+      <text class="guide-title">提交要求</text>
+      <text class="guide-text">{{submissionRequirement}}</text>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="submission-actions">
+      <button 
+        class="submit-btn {{allTasksCompleted ? 'primary' : 'disabled'}}"
+        bindtap="openAgentUpload"
+        disabled="{{!allTasksCompleted}}">
+        <view class="btn-icon {{currentStageDetail.score > 0 ? 'icon-refresh' : 'icon-upload'}}"></view>
+        <text class="btn-text">{{currentStageDetail.score > 0 ? '重新提交' : 'AI成果评分'}}</text>
+      </button>
+      
+      <button 
+        wx:if="{{currentStageDetail.score > 0}}"
+        class="view-report-btn"
+        bindtap="openMdDialog">
+        <view class="btn-icon icon-chart"></view>
+        <text class="btn-text">查看评分报告</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 任务列表区域 -->
+  <view class="tasks-section">
+    <view class="section-title">
+      <view class="title-icon icon-checklist"></view>
+      <text class="title-text">任务清单</text>
+    </view>
+    <view class="task-item" wx:for="{{currentStageDetail.tasks || []}}" wx:key="id">
+      <view bind:tap="changeTask" data-index="{{index}}" class="task-checkbox {{item.completed ? 'checked' : ''}}"></view>
+      <view class="task-content">
+        <view class="task-title">{{item.taskTitle}}</view>
+        <view class="task-desc">{{item.taskDesc}}</view>
+        <view class="task-status {{!item.completed ? 'pending' : ''}}">
+          {{item.completed ? '已完成' : '待完成'}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- Agent上传弹窗 - 原生实现 -->
+<view class="upload-dialog-mask" wx:if="{{isUploadDialogOpen}}" bindtap="closeUploadDialog">
+  <view class="upload-dialog" catchtap="stopPropagation">
+    <view class="upload-dialog-header">
+      <view class="upload-dialog-title">AI成果评分</view>
+      <view class="upload-dialog-close" bindtap="closeUploadDialog">×</view>
+    </view>
+    
+    <view class="upload-dialog-body">
+      <!-- 提交要求说明 -->
+      <view class="upload-guide">
+        <text class="guide-title">提交要求</text>
+        <text class="guide-content">{{submissionRequirement}}</text>
+      </view>
+      
+      <!-- 文件选择区域 -->
+      <view class="file-select-area" wx:if="{{!uploadingFile && !uploadedFile}}">
+        <text class="file-hint">点击下方按钮选择文件</text>
+        <button class="select-file-btn" bindtap="chooseFile">
+          <text class="btn-text">选择文件</text>
+        </button>
+      </view>
+      
+      <!-- 已选择文件 -->
+      <view class="selected-file-info" wx:if="{{selectedFile && !uploadingFile}}">
+        <view class="file-info-row">
+          <text class="file-info-label">文件名：</text>
+          <text class="file-info-value">{{selectedFile.name}}</text>
+        </view>
+        <view class="file-info-row">
+          <text class="file-info-label">大小：</text>
+          <text class="file-info-value">{{selectedFile.size}}</text>
+        </view>
+        <button class="upload-file-btn" bindtap="uploadFile">
+          <text class="btn-text">开始上传并评分</text>
+        </button>
+        <button class="reselect-file-btn" bindtap="chooseFile">重新选择</button>
+      </view>
+      
+      <!-- 上传中 -->
+      <view class="uploading-status" wx:if="{{uploadingFile}}">
+        <view class="loading-spinner"></view>
+        <text class="uploading-text">{{uploadStatus}}</text>
+        <text class="uploading-hint">请稍候，正在处理中...</text>
+      </view>
+      
+      <!-- 上传成功 -->
+      <view class="upload-success" wx:if="{{uploadedFile && evaluationResult}}">
+        <!-- 成功图标 -->
+        <view class="success-icon-wrapper">
+          <view class="success-icon icon-success-large"></view>
+        </view>
+        
+        <!-- 标题 -->
+        <text class="success-title">评分完成</text>
+        
+        <!-- 分数卡片 -->
+        <view class="score-card">
+          <view class="score-card-header">
+            <text class="score-card-title">AI评分结果</text>
+          </view>
+          <view class="score-card-body">
+            <text class="score-number">{{evaluationResult.score}}</text>
+            <text class="score-unit">分</text>
+          </view>
+          <view class="score-card-footer">
+            <text class="score-hint">满分100分</text>
+          </view>
+        </view>
+        
+        <!-- 操作按钮 -->
+        <view class="action-buttons">
+          <button class="view-detail-btn" bindtap="viewEvaluationDetail">
+            <view class="btn-icon icon-document"></view>
+            <text class="btn-text">查看详细报告</text>
+          </button>
+          <button class="close-dialog-btn" bindtap="closeUploadDialogAndRefresh">
+            <text class="btn-text">返回</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- Agent上传弹窗 - Web-view版本（已废弃） -->
+<view class="agent-dialog-mask" wx:if="{{false}}" bindtap="closeAgentDialog">
+  <view class="agent-dialog" catchtap="stopPropagation">
+    <view class="agent-dialog-header">
+      <view class="agent-dialog-title">AI成果评分</view>
+      <view class="agent-dialog-close" bindtap="closeAgentDialog">×</view>
+    </view>
+    <view class="agent-dialog-body">
+      <web-view 
+        src="{{agentUrl}}" 
+        bindmessage="handleAgentMessage"
+      ></web-view>
+    </view>
+  </view>
+</view>
+
+<!-- AI评分详情-->
+<view class="ai-dialog-mask" wx:if="{{isMdDialogOpen}}" bindtap="closeMdDialog">
+  <view class="ai-dialog" catchtap="stopPropagation">
+    <view class="ai-dialog-header">
+      <view class="ai-dialog-title">AI成果评分结果 </view>
+      <view class="ai-dialog-close" bindtap="closeMdDialog">×</view>
+    </view>
+    <view class="ai-dialog-body">
+      <view class="ai-prompt">
+        <rich-text nodes="{{mdHtml}}"></rich-text>
+      </view>
+      
+      <!-- 重新评分按钮 -->
+      <button 
+        class="ai-submit-btn"
+        bindtap="openAIDialog"
+      >
+        重新评分
+      </button>
+    </view>
+  </view>
+</view>

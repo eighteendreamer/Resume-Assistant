@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能文档与论文评分助手</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .chat-container {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            max-width: 80%;
+        }
+        .user-message {
+            background-color: #007bff;
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        .agent-message {
+            background-color: #e9ecef;
+            color: #333;
+            align-self: flex-start;
+        }
+        .context-box {
+            background-color: #f1f3f5;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .file-upload-area {
+            border: 2px dashed #ced4da;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        .file-upload-area:hover {
+            border-color: #007bff;
+            background-color: #e7f3ff;
+            background: linear-gradient(135deg, #e7f3ff 0%, #d4e6ff 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+        }
+        .file-upload-area.dragover {
+            border-color: #28a745;
+            background-color: #d4edda;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+        .file-type-icons {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .file-type-icons i {
+            margin: 0 0.5rem;
+            transition: transform 0.2s ease;
+        }
+        .file-upload-area:hover .file-type-icons i {
+            transform: scale(1.1);
+        }
+        .file-type-category {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+        .file-type-category span {
+            display: inline-block;
+            margin: 0 0.25rem;
+            padding: 0.125rem 0.5rem;
+            background-color: rgba(0, 123, 255, 0.1);
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+        }
+        .document-type {
+            color: #17a2b8;
+        }
+        .image-type {
+            color: #28a745;
+        }
+        .audio-type {
+            color: #ffc107;
+        }
+        .video-type {
+            color: #dc3545;
+        }
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0,0,0,.1);
+            border-radius: 50%;
+            border-top-color: #007bff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* 小程序返回按钮样式 */
+        .mini-program-back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid #dee2e6;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        .mini-program-back-btn:hover {
+            background-color: #f8f9fa;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transform: scale(1.05);
+        }
+        .mini-program-back-btn i {
+            font-size: 20px;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <!-- 小程序返回按钮 -->
+    <div id="miniProgramBackBtn" class="mini-program-back-btn" style="display: none;" onclick="backToMiniProgram()">
+        <i class="fa fa-arrow-left"></i>
+    </div>
+    
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0 text-center">大模型智能文档处理与毕业论文评分系统</h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- 综合文件上传与评分区域 -->
+                        <div class="mb-4">
+                            <div class="card border-primary">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0">综合文件上传与评分</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="text-muted mb-3">支持多模态文件上传（文档、图像、音频、视频），并可为毕业论文提供专业评分。</p>
+                                    <p class="text-muted mb-4">论文评分标准：学术价值（30%）、理论基础（25%）、研究方法（20%）、研究结果（15%）、论文结构（10%）</p>
+                                    
+                                    <div id="fileUploadArea" class="file-upload-area">
+                                        <i class="fa fa-cloud-upload fa-3x mb-3" style="color: #007bff;"></i>
+                                        <div class="file-type-icons">
+                                            <i class="fa fa-file-text-o text-info" title="文档类型"></i>
+                                            <i class="fa fa-file-image-o text-success" title="图像类型"></i>
+                                            <i class="fa fa-file-audio-o text-warning" title="音频类型"></i>
+                                            <i class="fa fa-file-video-o text-danger" title="视频类型"></i>
+                                        </div>
+                                        <p class="mb-3">点击或拖拽文件到此处上传</p>
+                                        <div class="text-muted">
+                                            <div class="file-type-category">
+                                                <strong class="document-type">文档：</strong>
+                                                <span class="document-type">PDF</span>
+                                                <span class="document-type">DOCX</span>
+                                                  <span class="document-type">DOC</span>
+                                                <span class="document-type">TXT</span>
+                                                <span class="document-type">Excel</span>
+                                            </div>
+                                            <div class="file-type-category">
+                                                <strong class="image-type">图像：</strong>
+                                                <span class="image-type">JPG</span>
+                                                <span class="image-type">PNG</span>
+                                                <span class="image-type">GIF</span>
+                                                <span class="image-type">BMP</span>
+                                            </div>
+                                            <div class="file-type-category">
+                                                <strong class="audio-type">音频：</strong>
+                                                <span class="audio-type">MP3</span>
+                                                <span class="audio-type">WAV</span>
+                                                <span class="audio-type">OGG</span>
+                                                <span class="audio-type">FLAC</span>
+                                                <span class="audio-type">AAC</span>
+                                            </div>
+                                            <div class="file-type-category">
+                                                <strong class="video-type">视频：</strong>
+                                                <span class="video-type">MP4</span>
+                                                <span class="video-type">AVI</span>
+                                                <span class="video-type">MOV</span>
+                                                <span class="video-type">WMV</span>
+                                                <span class="video-type">FLV</span>
+                                            </div>
+                                        </div>
+                                        <input type="file" id="fileInput" style="display: none;" accept=".pdf,.docx,.doc,.txt,.xlsx,.xls,.jpg,.jpeg,.png,.gif,.bmp,.mp3,.wav,.ogg,.flac,.aac,.mp4,.avi,.mov,.wmv,.flv">
+                                    </div>
+                                    
+                                    <div id="uploadStatus" class="mt-2"></div>
+                                    <div id="selectedFile" class="mt-2"></div>
+                                    <!-- 手动评分按钮 -->
+                                    <div class="mt-4">
+                                        <button id="manualEvaluateBtn" class="btn btn-outline-primary">
+                                            <i class="fa fa-graduation-cap"></i> 手动评分论文
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- 自动检测评分选项 -->
+                                    <div id="paperEvaluationSection" class="mt-4" style="display: none;">
+                                        <div class="card border-info">
+                                            <div class="card-header bg-info text-white">
+                                                <h6 class="mb-0">毕业论文评分</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <p class="mb-3">检测到您上传的文件可能是毕业论文，是否需要进行评分？</p>
+                                                <button id="evaluatePaperBtn" class="btn btn-primary me-2">开始评分</button>
+                                                <button id="cancelEvaluateBtn" class="btn btn-secondary">取消</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="paperUploadStatus" class="mt-2"></div>
+                                    <div id="paperEvaluationResult" class="mt-4"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 已上传文档列表 -->
+                        <div class="mb-4">
+                            <h5>已上传文档</h5>
+                            <div id="documentList" class="list-group"></div>
+                        </div>
+
+                        <!-- 聊天区域 -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5>聊天</h5>
+                                <div>
+                                    <label for="modelSelect" class="form-label me-2">模型：</label>
+                                    <select id="modelSelect" class="form-select form-select-sm" style="width: auto; display: inline-block;">
+                                        <option value="llama2">llama2</option>
+                                        <option value="mistral">mistral</option>
+                                        <option value="phi">phi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="chatMessages" class="chat-container d-flex flex-column mb-3 p-3 border rounded"></div>
+                            
+                            <!-- 输入区域 -->
+                            <div class="input-group">
+                                <input type="text" id="chatInput" class="form-control" placeholder="请输入您的问题...">
+                                <button id="sendBtn" class="btn btn-primary">
+                                    <i class="fa fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 搜索结果区域 -->
+                        <div id="searchResults" class="mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.3.2.js"></script>
+    <script>
+        // ========== 小程序参数获取 ==========
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('userId');
+        const stageId = urlParams.get('stageId');
+        const isFromMiniProgram = userId && stageId;
+        
+        console.log('页面参数:', { userId, stageId, isFromMiniProgram });
+        
+        // 如果来自小程序，隐藏不必要的功能
+        if (isFromMiniProgram) {
+            // 显示返回按钮
+            document.getElementById('miniProgramBackBtn').style.display = 'flex';
+            
+            // 隐藏聊天功能
+            document.querySelector('.mb-4:has(#chatMessages)')?.remove();
+            // 隐藏已上传文档列表
+            document.querySelector('.mb-4:has(#documentList)')?.remove();
+            // 修改标题
+            document.querySelector('.card-header h4').textContent = 'AI成果评分';
+        }
+        
+        // ========== 全局模型选择变量 ==========
+let selectedModel = 'llama2'; // 默认模型
+const modelSelect = document.getElementById('modelSelect');
+
+// 监听模型下拉框变化
+modelSelect.addEventListener('change', function() {
+    selectedModel = this.value;
+    console.log('已切换模型为：', selectedModel);
+});
+
+// 文件上传功能
+const fileUploadArea = document.getElementById('fileUploadArea');
+const fileInput = document.getElementById('fileInput');
+const uploadStatus = document.getElementById('uploadStatus');
+
+// 点击上传区域触发文件选择
+fileUploadArea.addEventListener('click', () => fileInput.click());
+
+// 拖拽功能
+fileUploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    fileUploadArea.classList.add('dragover');
+});
+
+fileUploadArea.addEventListener('dragleave', () => {
+    fileUploadArea.classList.remove('dragover');
+});
+
+fileUploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    fileUploadArea.classList.remove('dragover');
+    if (e.dataTransfer.files.length > 0) {
+        fileInput.files = e.dataTransfer.files;
+        uploadFile();
+    }
+});
+
+// 文件选择后显示文件名并准备上传
+fileInput.addEventListener('change', function() {
+    const selectedFileDiv = document.getElementById('selectedFile');
+    if (this.files.length > 0) {
+        const file = this.files[0];
+        selectedFileDiv.innerHTML = `
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                <i class="fa fa-file-${getDocumentIcon(file.name.split('.').pop())} me-2"></i>
+                <strong>已选择文件：</strong>${file.name}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" onclick="clearFileSelection()"></button>
+            </div>
+        `;
+    } else {
+        selectedFileDiv.innerHTML = '';
+    }
+    uploadFile();
+});
+
+// 清除文件选择
+function clearFileSelection() {
+    document.getElementById('fileInput').value = '';
+    document.getElementById('selectedFile').innerHTML = '';
+    hideThesisEvaluationOption();
+}
+
+// 毕业论文评分功能
+const paperUploadStatus = document.getElementById('paperUploadStatus');
+const paperEvaluationResult = document.getElementById('paperEvaluationResult');
+const paperEvaluationSection = document.getElementById('paperEvaluationSection');
+const evaluatePaperBtn = document.getElementById('evaluatePaperBtn');
+const cancelEvaluateBtn = document.getElementById('cancelEvaluateBtn');
+const manualEvaluateBtn = document.getElementById('manualEvaluateBtn');
+
+// 全局变量保存当前上传的文件信息
+let currentUploadedFile = null;
+
+// 上传论文进行评分
+function uploadPaperForEvaluation(file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    
+    // 如果来自小程序，添加userId和stageId参数
+    if (isFromMiniProgram) {
+        formData.append('userId', userId);
+        formData.append('stageId', stageId);
+    }
+
+    paperUploadStatus.innerHTML = `
+        <div class="alert alert-info">
+            <span class="spinner"></span> 正在上传${isFromMiniProgram ? '成果文档' : '论文'}并进行评分分析...
+        </div>
+    `;
+
+    // 先上传文件到MinIO
+    fetch('http://127.0.0.1:8032/stage/upload', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(uploadData => {
+        if (uploadData.code !== 200) {
+            throw new Error(uploadData.message || '上传失败');
+        }
+        
+        paperUploadStatus.innerHTML = `
+            <div class="alert alert-info">
+                <span class="spinner"></span> 文件上传成功，正在进行AI评分...
+            </div>
+        `;
+        
+        // 调用评分接口
+        return fetch('http://127.0.0.1:8032/stage/evaluate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                userId: userId || 1,
+                stageId: stageId || 3,
+                attachmentName: uploadData.data.attachmentName,
+                attachmentUrl: uploadData.data.attachmentUrl
+            })
+        });
+    })
+    .then(response => response.json())
+    .then(evaluateData => {
+        if (evaluateData.code !== 200) {
+            throw new Error(evaluateData.message || '评分失败');
+        }
+        
+        paperUploadStatus.innerHTML = `
+            <div class="alert alert-success">评分完成！</div>
+        `;
+        
+        // 获取最新的评分结果
+        return fetch(`http://127.0.0.1:8032/stage/getStage?userId=${userId || 1}`);
+    })
+    .then(response => response.json())
+    .then(stageData => {
+        if (stageData.code !== 200) {
+            throw new Error('获取评分结果失败');
+        }
+        
+        const currentStage = stageData.data.find(s => s.stageId == (stageId || 3));
+        
+        if (currentStage) {
+            // 显示评分结果
+            displayPaperEvaluation({
+                overall_score: currentStage.score,
+                comments: currentStage.arrangeMessage,
+                category_scores: {}
+            });
+            
+            // 如果来自小程序，通知小程序评分完成
+            if (isFromMiniProgram && typeof wx !== 'undefined' && wx.miniProgram) {
+                wx.miniProgram.postMessage({
+                    data: {
+                        type: 'evaluationComplete',
+                        data: {
+                            score: currentStage.score,
+                            comment: currentStage.arrangeMessage,
+                            stageId: stageId,
+                            userId: userId
+                        }
+                    }
+                });
+                
+                // 显示返回提示，不自动返回
+                paperUploadStatus.innerHTML = `
+                    <div class="alert alert-success mt-3">
+                        <h5><i class="fa fa-check-circle"></i> 评分完成！</h5>
+                        <p class="mb-2">您的成果已评分完成，得分：<strong>${currentStage.score}分</strong></p>
+                        <p class="mb-3">您可以查看下方的详细评分报告，或点击左上角返回按钮返回小程序。</p>
+                        <button class="btn btn-primary" onclick="backToMiniProgram()">
+                            <i class="fa fa-arrow-left"></i> 返回小程序
+                        </button>
+                    </div>
+                `;
+            }
+        }
+        
+        // 如果不是来自小程序，3秒后清除状态
+        if (!isFromMiniProgram) {
+            setTimeout(() => {
+                paperUploadStatus.innerHTML = '';
+            }, 3000);
+        }
+    })
+    .catch(error => {
+        console.error('评分失败:', error);
+        paperUploadStatus.innerHTML = `<div class="alert alert-danger">评分失败：${error.message}</div>`;
+        paperEvaluationResult.innerHTML = '';
+        
+        // 如果来自小程序，通知小程序评分失败
+        if (isFromMiniProgram && typeof wx !== 'undefined' && wx.miniProgram) {
+            wx.miniProgram.postMessage({
+                data: {
+                    type: 'evaluationError',
+                    data: {
+                        message: error.message,
+                        stageId: stageId,
+                        userId: userId
+                    }
+                }
+            });
+        }
+    });
+}
+
+// 检测文件是否可能是论文
+function isPossibleThesisFile(file) {
+    // 检查文件扩展名
+    const validExtensions = ['pdf', 'docx', 'doc', 'txt'];
+    const extension = file.name.split('.').pop().toLowerCase();
+
+    // 检查文件名是否包含论文相关关键词
+    const thesisKeywords = ['论文', '设计', '毕设', '毕业论文', '毕业设计', 'dissertation', 'thesis'];
+    const fileName = file.name.toLowerCase();
+
+    return validExtensions.includes(extension) && thesisKeywords.some(keyword => fileName.includes(keyword));
+}
+
+// 显示论文评分选项
+function showThesisEvaluationOption(file) {
+    currentUploadedFile = file;
+    paperEvaluationSection.style.display = 'block';
+}
+
+// 隐藏论文评分选项
+function hideThesisEvaluationOption() {
+    currentUploadedFile = null;
+    paperEvaluationSection.style.display = 'none';
+}
+
+// 开始评分按钮事件
+evaluatePaperBtn.addEventListener('click', function() {
+    if (currentUploadedFile) {
+        hideThesisEvaluationOption();
+        uploadPaperForEvaluation(currentUploadedFile);
+    }
+});
+
+// 取消评分按钮事件
+cancelEvaluateBtn.addEventListener('click', function() {
+    hideThesisEvaluationOption();
+});
+
+// 手动评分按钮事件
+manualEvaluateBtn.addEventListener('click', function() {
+    const file = fileInput.files[0];
+    if (!file) {
+        alert('请先选择一个文件上传');
+        return;
+    }
+
+    // 检查文件扩展名是否支持评分
+    const validExtensions = [
+        // 文档格式
+        'pdf', 'docx', 'doc', 'txt',
+        // 图片格式
+        'jpg', 'jpeg', 'png', 'gif', 'bmp',
+        // 语音格式
+        'mp3', 'wav', 'ogg', 'flac', 'aac',
+        // 视频格式
+        'mp4', 'avi', 'mov', 'wmv', 'flv'
+    ];
+    const extension = file.name.split('.').pop().toLowerCase();
+
+    if (!validExtensions.includes(extension)) {
+        alert('目前支持PDF、DOCX、DOC、TXT文档，JPG、PNG、GIF、BMP图片，MP3、WAV、OGG、FLAC、AAC音频，MP4、AVI、MOV、WMV、FLV视频进行评分');
+        return;
+    }
+
+    // 开始评分
+    uploadPaperForEvaluation(file);
+});
+
+// 显示评分结果
+function displayPaperEvaluation(evaluation) {
+    if (!evaluation) {
+        paperEvaluationResult.innerHTML = '<div class="alert alert-warning">暂无评分结果</div>';
+        return;
+    }
+
+    // 构建评分结果HTML（适配论文/任务书两种场景）
+    let evaluationHtml = `
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0">${evaluation.is_task_book ? '任务书评分结果' : '论文评分结果'}</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>综合评分：</strong> ${evaluation.overall_score || 'N/A'} 分
+                </div>
+                <div class="mt-3">
+                    <h7 class="text-primary">维度评分：</h7>
+                    <ul class="list-group mt-2">
+    `;
+
+    // 渲染维度评分（兼容论文/任务书不同维度）
+    const scoreItems = evaluation.category_scores || evaluation.dimension_scores || {};
+    for (const [category, score] of Object.entries(scoreItems)) {
+        evaluationHtml += `
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                ${category}
+                <span class="badge bg-primary rounded-pill">${score} 分</span>
+            </li>
+        `;
+    }
+
+    evaluationHtml += `
+                    </ul>
+                </div>
+                ${evaluation.comments ? `<div class="mt-3"><strong>评语：</strong><p class="mt-1">${evaluation.comments}</p></div>` : ''}
+            </div>
+        </div>
+    `;
+
+    paperEvaluationResult.innerHTML = evaluationHtml;
+}
+
+// 补全：根据文件后缀获取图标类型
+function getDocumentIcon(extension) {
+    extension = extension.toLowerCase();
+    const iconMap = {
+        // 文档
+        pdf: 'text-o', docx: 'text-o', doc: 'text-o', txt: 'text-o',
+        xlsx: 'excel-o', xls: 'excel-o',
+        // 图片
+        jpg: 'image-o', jpeg: 'image-o', png: 'image-o', gif: 'image-o', bmp: 'image-o',
+        // 音频
+        mp3: 'audio-o', wav: 'audio-o', ogg: 'audio-o', flac: 'audio-o', aac: 'audio-o',
+        // 视频
+        mp4: 'video-o', avi: 'video-o', mov: 'video-o', wmv: 'video-o', flv: 'video-o',
+        // 默认
+        default: 'file-o'
+    };
+    return iconMap[extension] || iconMap.default;
+}
+
+// 聊天功能核心逻辑
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+const chatMessages = document.getElementById('chatMessages');
+
+// 发送消息函数
+function sendMessage() {
+    const messageText = chatInput.value.trim();
+    if (!messageText) return; // 空消息不发送
+
+    // 1. 显示用户消息
+    addMessageToChat('user', messageText);
+    chatInput.value = ''; // 清空输入框
+
+    // 2. 显示加载状态
+    const loadingId = addLoadingMessage();
+
+    // 3. 调用后端聊天接口（携带选中的模型）
+    fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            message: messageText,
+            model: selectedModel // 传递选中的模型
+        })
+    })
+    .then(response => {
+        if (!response.ok) throw new Error('接口请求失败');
+        return response.json();
+    })
+    .then(data => {
+        // 移除加载状态，显示AI回复
+        removeLoadingMessage(loadingId);
+        if (data.error) {
+            addMessageToChat('agent', `错误：${data.error}`);
+        } else {
+            addMessageToChat('agent', data.reply || '暂无回复');
+        }
+    })
+    .catch(error => {
+        // 移除加载状态，显示错误信息
+        removeLoadingMessage(loadingId);
+        addMessageToChat('agent', `请求失败：${error.message}`);
+    });
+}
+
+// 辅助：添加消息到聊天框
+function addMessageToChat(sender, text) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender === 'user' ? 'user-message' : 'agent-message'}`;
+
+    // 显示当前使用的模型（AI消息侧）
+    const modelLabel = sender === 'agent' ?
+        `<small class="text-muted d-block mb-1">模型：${selectedModel}</small>` : '';
+
+    messageDiv.innerHTML = `${modelLabel}${text.replace(/\n/g, '<br>')}`;
+    chatMessages.appendChild(messageDiv);
+    // 自动滚动到底部
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// 辅助：添加加载中消息
+function addLoadingMessage() {
+    const loadingId = `loading-${Date.now()}`;
+    const loadingDiv = document.createElement('div');
+    loadingDiv.id = loadingId;
+    loadingDiv.className = 'message agent-message';
+    loadingDiv.innerHTML = `
+        <span class="spinner me-2"></span>
+        正在思考中（模型：${selectedModel}）...
+    `;
+    chatMessages.appendChild(loadingDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return loadingId;
+}
+
+// 辅助：移除加载中消息
+function removeLoadingMessage(loadingId) {
+    const loadingDiv = document.getElementById(loadingId);
+    if (loadingDiv) loadingDiv.remove();
+}
+
+// 绑定发送按钮点击事件
+sendBtn.addEventListener('click', sendMessage);
+
+// 绑定回车发送
+chatInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') sendMessage();
+});
+
+// 补全：原代码缺失的 uploadFile 函数（文件上传核心）
+function uploadFile() {
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    // 检测是否是论文文件，显示评分选项
+    if (isPossibleThesisFile(file)) {
+        showThesisEvaluationOption(file);
+    } else {
+        hideThesisEvaluationOption();
+    }
+
+    // 可选：如果需要普通文件上传（非评分），可在此补充上传逻辑
+    uploadStatus.innerHTML = `
+        <div class="alert alert-success">
+            文件已选择：${file.name}（${(file.size / 1024 / 1024).toFixed(2)}MB）
+        </div>
+    `;
+}
+
+// ========== 小程序返回函数 ==========
+function backToMiniProgram() {
+    if (typeof wx !== 'undefined' && wx.miniProgram) {
+        // 通知小程序用户手动返回
+        wx.miniProgram.postMessage({
+            data: {
+                type: 'userBack',
+                message: '用户手动返回'
+            }
+        });
+        
+        // 返回小程序
+        wx.miniProgram.navigateBack();
+    } else {
+        // 如果不在小程序环境，返回上一页
+        window.history.back();
+    }
+}
+    </script>
+</body>
+</html>

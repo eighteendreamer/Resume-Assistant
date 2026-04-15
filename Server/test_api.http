@@ -1,0 +1,166 @@
+### 实验5 - 接口测试脚本
+### 使用方法：在IDEA中安装HTTP Client插件，或使用REST Client扩展
+### 基础URL
+@baseUrl = http://localhost:8032
+@userId = 1
+@stageId = 1
+@taskId = 1
+
+### ============================================
+### 1. 测试：获取用户阶段信息
+### ============================================
+GET {{baseUrl}}/stage/getStage?userId={{userId}}
+Accept: application/json
+
+### 预期结果：
+### - code: 200
+### - data: 包含stages数组
+### - 每个stage包含tasks和attachments列表
+### - progress字段显示完成进度（如"2/3"）
+
+### ============================================
+### 2. 测试：文件上传（需要手动选择文件）
+### ============================================
+POST {{baseUrl}}/stage/upload
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="test.txt"
+Content-Type: text/plain
+
+这是一个测试文件内容
+--WebAppBoundary
+Content-Disposition: form-data; name="stageId"
+
+{{stageId}}
+--WebAppBoundary
+Content-Disposition: form-data; name="userId"
+
+{{userId}}
+--WebAppBoundary--
+
+### 预期结果：
+### - code: 200
+### - message: "文件上传成功"
+### - data: 包含attachmentUrl（MinIO预签名URL）
+### - 数据库attachment表新增记录
+### - 数据库user_stage表更新score和arrange_message
+
+### ============================================
+### 3. 测试：AI批阅
+### ============================================
+POST {{baseUrl}}/stage/evaluate
+Content-Type: application/x-www-form-urlencoded
+
+userId={{userId}}&stageId={{stageId}}&attachmentName=测试论文.docx&attachmentUrl=http://example.com/test.docx
+
+### 预期结果：
+### - code: 200
+### - data: "批阅完成"
+### - 数据库user_stage表score字段在80-95之间
+### - arrange_message字段包含评语
+
+### ============================================
+### 4. 测试：更新任务完成状态（标记为已完成）
+### ============================================
+POST {{baseUrl}}/stage/updateCompleted
+Content-Type: application/x-www-form-urlencoded
+
+taskId={{taskId}}&userId={{userId}}&completed=true
+
+### 预期结果：
+### - code: 200
+### - data: "任务状态更新成功"
+### - 数据库user_task表completed字段更新为1
+
+### ============================================
+### 5. 测试：更新任务完成状态（标记为未完成）
+### ============================================
+POST {{baseUrl}}/stage/updateCompleted
+Content-Type: application/x-www-form-urlencoded
+
+taskId={{taskId}}&userId={{userId}}&completed=false
+
+### 预期结果：
+### - code: 200
+### - data: "任务状态更新成功"
+### - 数据库user_task表completed字段更新为0
+
+### ============================================
+### 6. 测试：再次获取阶段信息（验证更新）
+### ============================================
+GET {{baseUrl}}/stage/getStage?userId={{userId}}
+Accept: application/json
+
+### 预期结果：
+### - 任务完成状态已更新
+### - progress进度已变化
+
+### ============================================
+### 7. 测试：获取所有阶段列表（基础接口）
+### ============================================
+GET {{baseUrl}}/stage/list
+Accept: application/json
+
+### ============================================
+### 8. 测试：获取单个阶段信息（基础接口）
+### ============================================
+GET {{baseUrl}}/stage/get/1
+Accept: application/json
+
+### ============================================
+### 9. 测试：错误处理 - 缺少必填参数
+### ============================================
+GET {{baseUrl}}/stage/getStage
+Accept: application/json
+
+### 预期结果：
+### - 返回400或500错误
+### - message包含错误信息
+
+### ============================================
+### 10. 测试：错误处理 - 用户不存在
+### ============================================
+GET {{baseUrl}}/stage/getStage?userId=99999
+Accept: application/json
+
+### 预期结果：
+### - code: 200
+### - data: 空数组或无数据
+
+### ============================================
+### 数据库验证SQL（在MySQL客户端执行）
+### ============================================
+
+# -- 查询用户阶段信息
+# SELECT * FROM user_stage WHERE user_id = 1;
+#
+# -- 查询用户任务完成状态
+# SELECT 
+#     t.task_name,
+#     ut.completed,
+#     s.stage_name
+# FROM user_task ut
+# JOIN task t ON ut.task_id = t.task_id
+# JOIN stage s ON t.stage_id = s.stage_id
+# WHERE ut.user_id = 1
+# ORDER BY s.stage_id, t.task_id;
+#
+# -- 查询附件列表
+# SELECT * FROM attachment WHERE stage_id = 1;
+#
+# -- 查询完成进度统计
+# SELECT 
+#     s.stage_name AS '阶段名称',
+#     COUNT(t.task_id) AS '任务总数',
+#     SUM(CASE WHEN ut.completed = TRUE THEN 1 ELSE 0 END) AS '已完成',
+#     CONCAT(
+#         SUM(CASE WHEN ut.completed = TRUE THEN 1 ELSE 0 END),
+#         '/',
+#         COUNT(t.task_id)
+#     ) AS '进度'
+# FROM stage s
+# LEFT JOIN task t ON s.stage_id = t.stage_id
+# LEFT JOIN user_task ut ON t.task_id = ut.task_id AND ut.user_id = 1
+# GROUP BY s.stage_id, s.stage_name
+# ORDER BY s.stage_id;

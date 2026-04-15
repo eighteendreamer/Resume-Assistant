@@ -1,0 +1,38 @@
+<view class="calculator">
+  <view class="display">{{display}}</view>
+  
+  <view class="buttons">
+    <view class="row">
+      <view class="btn btn-clear" bindtap="onClear">C</view>
+      <view class="btn btn-delete" bindtap="onDelete">←</view>
+      <view class="btn btn-operator" data-value="/" bindtap="onOperator">÷</view>
+      <view class="btn btn-operator" data-value="*" bindtap="onOperator">×</view>
+    </view>
+    
+    <view class="row">
+      <view class="btn" data-value="7" bindtap="onInput">7</view>
+      <view class="btn" data-value="8" bindtap="onInput">8</view>
+      <view class="btn" data-value="9" bindtap="onInput">9</view>
+      <view class="btn btn-operator" data-value="-" bindtap="onOperator">-</view>
+    </view>
+    
+    <view class="row">
+      <view class="btn" data-value="4" bindtap="onInput">4</view>
+      <view class="btn" data-value="5" bindtap="onInput">5</view>
+      <view class="btn" data-value="6" bindtap="onInput">6</view>
+      <view class="btn btn-operator" data-value="+" bindtap="onOperator">+</view>
+    </view>
+    
+    <view class="row">
+      <view class="btn" data-value="1" bindtap="onInput">1</view>
+      <view class="btn" data-value="2" bindtap="onInput">2</view>
+      <view class="btn" data-value="3" bindtap="onInput">3</view>
+      <view class="btn btn-equal" bindtap="onEqual">=</view>
+    </view>
+    
+    <view class="row">
+      <view class="btn btn-zero" data-value="0" bindtap="onInput">0</view>
+      <view class="btn" bindtap="onDecimal">.</view>
+    </view>
+  </view>
+</view>

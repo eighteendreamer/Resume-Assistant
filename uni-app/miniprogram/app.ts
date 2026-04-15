@@ -1,0 +1,134 @@
+﻿// app.ts
+interface IAppOption {
+  globalData: {
+    userInfo: WechatMiniprogram.UserInfo | null
+    baseUrl: string
+    aiBaseUrl: string
+  }
+  getUserInfo: () => void
+  checkAndLogin: () => Promise<void>
+  doLogin: () => Promise<void>
+}
+
+App<IAppOption>({
+  globalData: {
+    userInfo: null,
+    // 服务器联调:
+    // baseUrl: "https://bs.pantoria.cn",
+    // 本地测试:
+    baseUrl: "http://127.0.0.1:8032",
+    // 服务器联调:
+    // aiBaseUrl: "https://bsagent.pantoria.cn",
+    // 本地测试:
+    aiBaseUrl: "http://127.0.0.1:5000",
+  },
+
+  onLaunch() {
+    console.log("小程序启动")
+    // 初始化登录
+    this.checkAndLogin()
+  },
+
+  onShow() {
+    console.log("打开小程序")
+  },
+
+  onHide() {
+    console.log("隐藏小程序")
+  },
+
+  getUserInfo() {
+    wx.getUserProfile({
+      desc: "用于完善个人资料",
+      success: (res) => {
+        this.globalData.userInfo = res.userInfo
+      },
+      fail: (err) => {
+        console.warn("getUserProfile failed:", err)
+      },
+    })
+  },
+
+  /**
+   * 检查登录状态并执行登录
+   */
+  async checkAndLogin() {
+    try {
+      // 检查本地是否有Token（已登录）
+      const token = wx.getStorageSync('userToken')
+      if (token) {
+        console.log('已有Token，跳过登录')
+        return
+      }
+      
+      console.log('无Token，执行登录')
+      await this.doLogin()
+    } catch (err: any) {
+      console.error('登录流程异常：', err)
+      wx.showToast({
+        title: '登录失败：' + (err.message || '未知错误'),
+        icon: 'none',
+        duration: 2000
+      })
+    }
+  },
+
+  /**
+   * 核心登录方法
+   */
+  async doLogin() {
+    try {
+      // 1. 调用wx.login获取code
+      const loginRes = await wx.login({ timeout: 5000 })
+      if (loginRes.errMsg !== 'login:ok') {
+        throw new Error('获取code失败')
+      }
+      const code = loginRes.code
+      console.log('获取到code：', code)
+
+      // 2. 调用后端登录接口
+      const res: any = await new Promise((resolve, reject) => {
+        wx.request({
+          url: this.globalData.baseUrl + '/user/login',
+          method: 'POST',
+          data: { code: code },
+          header: {
+            'Content-Type': 'application/json'
+          },
+          success: (res) => {
+            console.log('后端返回结果：', res.data)
+            if (res.data.code === 200) {
+              resolve(res.data)
+            } else {
+              reject(new Error(res.data.message || '登录失败'))
+            }
+          },
+          fail: (err) => {
+            reject(new Error('网络异常：' + err.errMsg))
+          }
+        })
+      })
+
+      // 3. 存储Token到本地
+      if (!res.data) {
+        throw new Error('登录成功但未获取到Token')
+      }
+      wx.setStorageSync('userToken', res.data)
+      console.log('Token已保存：', res.data)
+      
+      wx.showToast({
+        title: '登录成功',
+        icon: 'success',
+        duration: 1500
+      })
+    } catch (err: any) {
+      console.error('登录失败：', err)
+      wx.showToast({
+        title: err.message || '登录失败',
+        icon: 'none',
+        duration: 2000
+      })
+      throw err
+    }
+  }
+})

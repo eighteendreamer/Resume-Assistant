@@ -1,0 +1,111 @@
+<view class="profile-container">
+  <!-- 顶部背景图层 -->
+  <view class="header-bg">
+    <image class="bg-image" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <view class="bg-mask"></view>
+  </view>
+
+  <!-- 顶部头像区域 -->
+  <view class="header-content">
+    <view class="avatar-wrapper" bindtap="chooseAvatar">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <view class="avatar-mask">
+        <text class="avatar-tip">点击更换</text>
+      </view>
+    </view>
+    <view class="name-tag">{{userInfo.name}}</view>
+    
+    <!-- 登录状态显示 -->
+    <view class="login-status {{hasToken ? 'logged-in' : 'logged-out'}}">
+      <view class="status-dot"></view>
+      <text class="status-text">{{hasToken ? '已登录' : '未登录'}}</text>
+    </view>
+  </view>
+
+  <!-- 用户信息卡片（仅登录后显示） -->
+  <view class="info-card" wx:if="{{loginUserInfo}}">
+    <view class="card-header">
+      <text class="card-title">账号信息</text>
+    </view>
+    <view class="info-list">
+      <view class="info-row">
+        <view class="info-left">
+          <text class="row-icon iconfont ri-user-3-line theme-user"></text>
+          <text class="row-label">用户名</text>
+        </view>
+        <text class="row-value">{{loginUserInfo.userName}}</text>
+      </view>
+      <view class="info-row" wx:if="{{loginUserInfo.stageId}}">
+        <view class="info-left">
+          <text class="row-icon iconfont ri-flag-2-line theme-stage"></text>
+          <text class="row-label">当前阶段</text>
+        </view>
+        <text class="row-value">阶段 {{loginUserInfo.stageId}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 个人信息卡片（仅登录后显示） -->
+  <view class="info-card" wx:if="{{hasToken}}">
+    <view class="card-header">
+      <text class="card-title">个人信息</text>
+    </view>
+    <view class="info-list">
+      <view class="info-row editable" bindtap="editAge" wx:if="{{userInfo.age}}">
+        <view class="info-left">
+          <text class="row-icon iconfont ri-cake-2-line theme-age"></text>
+          <text class="row-label">年龄</text>
+        </view>
+        <view class="info-right">
+          <text class="row-value">{{userInfo.age}}</text>
+          <view class="edit-arrow"></view>
+        </view>
+      </view>
+      <view class="info-row editable" bindtap="editGender">
+        <view class="info-left">
+          <text class="row-icon iconfont ri-account-circle-line theme-gender"></text>
+          <text class="row-label">性别</text>
+        </view>
+        <view class="info-right">
+          <text class="row-value">{{userInfo.gender}}</text>
+          <view class="edit-arrow"></view>
+        </view>
+      </view>
+      <view class="info-row editable" bindtap="editSpecialties">
+        <view class="info-left">
+          <text class="row-icon iconfont ri-medal-line theme-skill"></text>
+          <text class="row-label">特长</text>
+        </view>
+        <view class="info-right">
+          <text class="row-value">{{userInfo.specialties}}</text>
+          <view class="edit-arrow"></view>
+        </view>
+      </view>
+      <view class="info-row editable" bindtap="editHobbies">
+        <view class="info-left">
+          <text class="row-icon iconfont ri-heart-3-line theme-hobby"></text>
+          <text class="row-label">爱好</text>
+        </view>
+        <view class="info-right">
+          <text class="row-value">{{userInfo.hobbies}}</text>
+          <view class="edit-arrow"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮区域 -->
+  <view class="action-buttons">
+    <button class="action-btn primary" wx:if="{{!hasToken}}" bindtap="reLogin">
+      <text class="btn-icon iconfont ri-login-box-line"></text>
+      <text class="btn-text">立即登录</text>
+    </button>
+    <button class="action-btn danger" wx:if="{{hasToken}}" bindtap="logout">
+      <text class="btn-icon iconfont ri-logout-box-r-line"></text>
+      <text class="btn-text">退出登录</text>
+    </button>
+  </view>
+  
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+</view>

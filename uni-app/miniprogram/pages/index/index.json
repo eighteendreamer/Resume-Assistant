@@ -1,0 +1,8 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "毕业设计助手 - 小程序版",
+  "navigationBarBackgroundColor": "#4a6cf7",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 50
+}

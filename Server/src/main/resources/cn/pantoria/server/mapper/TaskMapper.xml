@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.pantoria.server.mapper.TaskMapper">
+
+    <resultMap id="BaseResultMap" type="cn.pantoria.server.Entity.Task">
+            <id property="taskId" column="task_id" />
+            <result property="stageId" column="stage_id" />
+            <result property="taskTitle" column="task_title" />
+            <result property="taskDesc" column="task_desc" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        task_id,stage_id,task_title,task_desc
+    </sql>
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.pantoria.server.mapper.AttachmentMapper">
+
+    <resultMap id="BaseResultMap" type="cn.pantoria.server.Entity.Attachment">
+            <id property="attachmentId" column="attachment_id" />
+            <result property="attachmentName" column="attachment_name" />
+            <result property="attachmentSize" column="attachment_size" />
+            <result property="attachmentType" column="attachment_type" />
+            <result property="attachmentUrl" column="attachment_url" />
+            <result property="stageId" column="stage_id" />
+            <result property="userId" column="user_id" />
+            <result property="attachmentCategory" column="attachment_category" />
+            <result property="reviewScore" column="review_score" />
+            <result property="reviewComment" column="review_comment" />
+            <result property="reviewTime" column="review_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        attachment_id,attachment_name,attachment_size,attachment_type,attachment_url,stage_id,user_id,attachment_category,review_score,review_comment,review_time
+    </sql>
+</mapper>

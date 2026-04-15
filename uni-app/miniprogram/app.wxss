@@ -1,0 +1,9 @@
+.container {
+  min-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.pantoria.server.mapper.StageMapper">
+
+    <resultMap id="BaseResultMap" type="cn.pantoria.server.Entity.Stage">
+            <id property="stageId" column="stage_id" />
+            <result property="stageName" column="stage_name" />
+            <result property="stageStarttime" column="stage_startTime" />
+            <result property="stageEndtime" column="stage_endTime" />
+            <result property="haveFile" column="have_file" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        stage_id,stage_name,stage_startTime,stage_endTime,have_file
+    </sql>
+
+    <!-- 复杂查询结果映射：阶段+任务+附件 -->
+    <resultMap id="ReturnStageMap" type="cn.pantoria.server.dto.ReturnStage">
+        <id property="stageId" column="stage_id" />
+        <result property="stageName" column="stage_name" />
+        <result property="stageStarttime" column="stage_startTime" />
+        <result property="stageEndtime" column="stage_endTime" />
+        <result property="haveFile" column="have_file" />
+        <result property="score" column="score" />
+        <result property="arrangeMessage" column="arrange_message" />
+        
+        <!-- 一对多：任务列表 -->
+        <collection property="tasks" ofType="cn.pantoria.server.dto.TaskWithStatus">
+            <id property="taskId" column="task_id" />
+            <result property="taskTitle" column="task_title" />
+            <result property="taskDesc" column="task_desc" />
+            <result property="stageId" column="task_stage_id" />
+            <result property="completed" column="completed" />
+        </collection>
+        
+        <!-- 一对多：附件列表 -->
+        <collection property="attachments" ofType="cn.pantoria.server.Entity.Attachment">
+            <id property="attachmentId" column="attachment_id" />
+            <result property="attachmentName" column="attachment_name" />
+            <result property="attachmentUrl" column="attachment_url" />
+            <result property="attachmentSize" column="attachment_size" />
+            <result property="attachmentType" column="attachment_type" />
+            <result property="stageId" column="attachment_stage_id" />
+        </collection>
+    </resultMap>
+
+    <!-- 查询用户的所有阶段信息（多表关联） -->
+    <select id="selectStageAll" resultMap="ReturnStageMap">
+        SELECT 
+            s.stage_id,
+            s.stage_name,
+            s.stage_startTime,
+            s.stage_endTime,
+            s.have_file,
+            us.score,
+            us.arrange_message,
+            
+            t.task_id,
+            t.task_title,
+            t.task_desc,
+            t.stage_id as task_stage_id,
+            ut.completed,
+            
+            a.attachment_id,
+            a.attachment_name,
+            a.attachment_url,
+            a.attachment_size,
+            a.attachment_type,
+            a.stage_id as attachment_stage_id
+        FROM stage s
+        LEFT JOIN user_stage us ON s.stage_id = us.stage_id AND us.user_id = #{userId}
+        LEFT JOIN task t ON s.stage_id = t.stage_id
+        LEFT JOIN user_task ut ON t.task_id = ut.task_id AND ut.user_id = #{userId}
+        LEFT JOIN attachment a ON s.stage_id = a.stage_id 
+            AND a.attachment_category = 'TEMPLATE'
+            AND EXISTS (
+                SELECT 1 FROM user_stage us2 
+                WHERE us2.stage_id = a.stage_id 
+                AND us2.user_id = #{userId}
+            )
+        ORDER BY s.stage_id, t.task_id, a.attachment_id
+    </select>
+</mapper>
