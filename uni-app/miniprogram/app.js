@@ -1,12 +1,10 @@
 "use strict";
 App({
-  globalData: {
-    userInfo: null,
-    // baseUrl: "https://bs.pantoria.cn",
-    baseUrl: "http://127.0.0.1:8032",
-    // aiBaseUrl: "https://bsagent.pantoria.cn",
-    aiBaseUrl: "http://127.0.0.1:5000",
-  },
+    globalData: {
+        userInfo: null,
+        baseUrl: "http://127.0.0.1:8032",
+        aiBaseUrl: "http://127.0.0.1:5000",
+    },
     onLaunch() {
         console.log("小程序启动");
         this.checkAndLogin();

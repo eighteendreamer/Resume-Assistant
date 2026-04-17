@@ -13,3 +13,5 @@ target/
 node_modules/
 dist/
 .vite/
+
+.env

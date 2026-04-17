@@ -13,13 +13,9 @@ interface IAppOption {
 App<IAppOption>({
   globalData: {
     userInfo: null,
-    // 服务器联调:
-    // baseUrl: "https://bs.pantoria.cn",
-    // 本地测试:
+    // `localhost` in mini program runtime is easy to fail; use loopback explicitly.
     baseUrl: "http://127.0.0.1:8032",
-    // 服务器联调:
-    // aiBaseUrl: "https://bsagent.pantoria.cn",
-    // 本地测试:
+    // AI Agent 服务地址 (Python Flask)
     aiBaseUrl: "http://127.0.0.1:5000",
   },
 

@@ -279,6 +279,26 @@
         const userId = urlParams.get('userId');
         const stageId = urlParams.get('stageId');
         const isFromMiniProgram = userId && stageId;
+
+        function resolveBackendBaseUrl() {
+            const configuredBaseUrl = urlParams.get('backendBaseUrl');
+            if (configuredBaseUrl) {
+                return configuredBaseUrl.replace(/\/$/, '');
+            }
+
+            const { protocol, hostname } = window.location;
+            if (hostname === '127.0.0.1' || hostname === 'localhost') {
+                return `${protocol}//${hostname}:8032`;
+            }
+
+            if (hostname.startsWith('bsagent.')) {
+                return `${protocol}//${hostname.replace('bsagent.', 'bs.')}`;
+            }
+
+            return `${protocol}//${hostname}:8032`;
+        }
+
+        const backendBaseUrl = resolveBackendBaseUrl();
         
         console.log('页面参数:', { userId, stageId, isFromMiniProgram });
         
@@ -386,7 +406,7 @@ function uploadPaperForEvaluation(file) {
     `;
 
     // 先上传文件到MinIO
-    fetch('http://127.0.0.1:8032/stage/upload', {
+    fetch(`${backendBaseUrl}/stage/upload`, {
         method: 'POST',
         body: formData
     })
@@ -403,7 +423,7 @@ function uploadPaperForEvaluation(file) {
         `;
         
         // 调用评分接口
-        return fetch('http://127.0.0.1:8032/stage/evaluate', {
+        return fetch(`${backendBaseUrl}/stage/evaluate`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -425,7 +445,7 @@ function uploadPaperForEvaluation(file) {
         `;
         
         // 获取最新的评分结果
-        return fetch(`http://127.0.0.1:8032/stage/getStage?userId=${userId || 1}`);
+        return fetch(`${backendBaseUrl}/stage/getStage?userId=${userId || 1}`);
     })
     .then(response => response.json())
     .then(stageData => {
